@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Logto experience sample</title>
+    <link rel="icon" href="./favicon.ico" />
+
+    <style>
+      /* Carousel container */
+      .auth-carousel {
+        position: relative;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: flex-start;
+        padding: 44px 72px;
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+      }
+
+      /* Carousel content */
+      .carousel-content {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 44px;
+        width: 100%;
+        height: 100%;
+      }
+
+      /* Carousel heading */
+      .carousel-heading {
+        font-size: 40px;
+        font-weight: 500;
+        text-align: center;
+        color: white;
+        line-height: 1.32;
+        margin: 0;
+        width: 100%;
+        text-transform: capitalize;
+        text-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+      }
+
+      /* Carousel video */
+      .carousel-video {
+        width: auto;
+        max-width: 100%;
+        height: auto;
+        max-height: 60vh;
+        border-radius: 8px;
+        object-fit: contain;
+      }
+
+      /* L-shaped border (top and left) with gradient fade */
+      .auth-form-container::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        pointer-events: none;
+        width: 65%;
+        height: 100%;
+        border-top: 2px solid var(--card-border-color, #7e281d);
+        border-left: 2px solid var(--card-border-color, #7e281d);
+        border-top-left-radius: 15px;
+        -webkit-mask-image: linear-gradient(to right, black, transparent), linear-gradient(to bottom, black, transparent);
+        mask-image: linear-gradient(to right, black, transparent), linear-gradient(to bottom, black, transparent);
+        -webkit-mask-composite: source-in;
+        mask-composite: intersect;
+        z-index: 1;
+      }
+
+      /* Ensure content is above the border */
+      .auth-form {
+        position: relative;
+        z-index: 2;
+      }
+
+      /* Responsive adjustments */
+      @media (max-width: 900px) {
+        .auth-form-section {
+          padding: 24px;
+        }
+        .auth-form-container {
+          max-width: 100%;
+        }
+      }
+
+      @media (max-width: 480px) {
+        .auth-form-section {
+          padding: 12px;
+        }
+        .auth-form-container {
+          padding: 24px 16px;
+          border-radius: 8px;
+          box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+        }
+        .carousel-heading {
+          font-size: 28px;
+        }
+      }
+    </style>
+
+    <script type="module" src="src/index.ts"></script>
+  </head>
+
+  <body>
+    <noscript>You need to enable JavaScript to run this app.</noscript>
+
+    <div class="auth-layout">
+      <!-- Left side - Carousel -->
+      <div class="auth-carousel" style="background-image: url('../shared/assets/mainbackground.png');">
+        <div class="carousel-content">
+          <h2 class="carousel-heading">The Modern Way to Plan Your Legacy</h2>
+          <video class="carousel-video" autoplay muted loop playsinline>
+            <source src="../shared/assets/LSVideoV2.mp4" type="video/mp4" />
+          </video>
+        </div>
+      </div>
+
+      <!-- Right side - Form -->
+      <div class="auth-form-section">
+        <div class="auth-form-container">
+          <form class="auth-form">
+            <img fetchpriority="high" class="logo" src="https://logto.io/logo.svg" alt="Logto branding logo" />
+            <div class="input-field">
+              <label for="username">Username</label>
+              <input type="text" name="username" required />
+            </div>
+            <div class="input-field">
+              <label for="password">Password</label>
+              <div class="input-with-icon">
+                <span class="input-icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+                    <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+                  </svg>
+                </span>
+                <input type="password" name="password" required />
+              </div>
+            </div>
+            <button class="submit-button" type="submit">
+              <span>Sign in</span>
+              <div class="spinner"></div>
+            </button>
+          </form>
+          <div class="error-message hidden"></div>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

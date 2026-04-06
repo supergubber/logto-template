@@ -1,0 +1,8 @@
+{
+  "permissions": {
+    "allow": [
+      "Read(//c/Users/rizwankhan/Desktop/BYUI-Logto-main/BYUI-Logto-main/**)",
+      "Bash(pnpm -r build)"
+    ]
+  }
+}
